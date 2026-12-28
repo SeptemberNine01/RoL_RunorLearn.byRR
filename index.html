@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com https://*.workers.dev; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>RoL.RunOrLearn.byRR</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#000000">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 70% at 50% -10%,#d9dde4 0,#6b7079 28%,#17181c 62%,#000 100%) fixed;color:#f4f5f7;font:16px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;max-width:34rem;margin:auto;padding:env(safe-area-inset-top) 1rem env(safe-area-inset-bottom);text-align:center}
+#bot{background:none;border:0;padding:0;width:11rem;margin:.5rem auto 0;cursor:pointer;flex:none;position:relative;border-radius:50%}
+#bot svg{width:100%;display:block;position:relative;animation:float 3s ease-in-out infinite}
+#bot::before,#bot::after{content:"";position:absolute;inset:12%;border-radius:50%;border:2px solid #e8ebf0;opacity:0}
+.listen::before,.listen::after{animation:ring 1.4s infinite}.listen::after{animation-delay:.7s!important}
+.eye{transform-origin:center;transform-box:fill-box;animation:blink 4s infinite}
+.talk #mouth{animation:talk .25s infinite alternate;transform-origin:center;transform-box:fill-box}
+.think svg{animation:think 1s infinite!important}
+@keyframes float{50%{transform:translateY(-6px)}}@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.45)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}@keyframes talk{to{transform:scaleY(2)}}@keyframes think{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem;text-align:left;min-height:6rem}
+.m{padding:.6rem .9rem;border-radius:1rem;background:#1d1f25;border:1px solid #3a3d46;max-width:85%;white-space:pre-wrap}.u{align-self:flex-end;background:linear-gradient(135deg,#fff,#b9bec9);color:#111}
+button,input,select{font:inherit;border:1px solid #777d89;border-radius:2rem;padding:.55rem .9rem;background:#121317;color:#f4f5f7}
+.row{display:flex;gap:.4rem;margin:.3rem 0;justify-content:center}.row input{flex:1;min-width:0}a{color:#fff}
+*{-webkit-tap-highlight-color:transparent}
+#bot{outline:0;user-select:none;touch-action:manipulation;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+#bot:active{transform:scale(.92)}#bot:focus-visible{box-shadow:0 0 0 3px #fff}
+#bot svg{will-change:transform;filter:drop-shadow(0 0 14px #fff3);animation:float 3.6s ease-in-out infinite}
+.talk #mouth{animation:talk .42s ease-in-out infinite alternate}
+.think svg{animation:think 1.4s ease-in-out infinite!important}
+.listen::before,.listen::after{animation:ring 1.8s ease-out infinite}
+@keyframes think{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+#menu{position:fixed;left:.6rem;top:calc(.6rem + env(safe-area-inset-top));z-index:2;font-size:1.3rem;padding:.3rem .8rem}
+#drawer{position:fixed;inset:0 auto 0 0;width:min(20rem,85%);z-index:3;background:#0d0e11;border-right:1px solid #555;padding:calc(1rem + env(safe-area-inset-top)) 1rem;overflow-y:auto;display:flex;flex-direction:column;gap:.7rem;text-align:left;transform:translateX(-105%);visibility:hidden;transition:.3s}
+#drawer.open{transform:none;visibility:visible}#drawer label{display:flex;flex-direction:column;gap:.2rem}
+#bot{width:9rem}
+.talk svg{transform-origin:50% 90%;animation:speakbody .9s ease-in-out infinite!important}
+@keyframes speakbody{0%,100%{transform:translateY(0) rotate(0) scale(1)}20%{transform:translateY(-8px) rotate(-4deg) scale(.96,1.05)}45%{transform:translateY(2px) rotate(0) scale(1.06,.94)}70%{transform:translateY(-6px) rotate(4deg) scale(.97,1.04)}}
+@media(prefers-reduced-motion:reduce){.talk svg{animation:none!important}}
+.x{display:none}#bot[data-mood=marah] .x.marah{display:inline}#bot[data-mood=kaget] .x.kaget{display:inline}#bot[data-mood=ketawa] .x.ketawa{display:inline}#bot[data-mood=datar] .x.datar{display:inline}
+
+#bot[data-mood=marah] stop{stop-color:#ff5a4f}#bot[data-mood=marah] stop:last-child{stop-color:#b30f1f}
+#bot[data-mood=ketawa].talk svg{animation-duration:.35s!important}
+#bot[data-mood=marah].talk svg{animation:shake .25s linear infinite!important}
+@keyframes shake{25%{transform:translateX(-5px) rotate(-3deg)}75%{transform:translateX(5px) rotate(3deg)}}
+.talk svg{animation:float 3.6s ease-in-out infinite!important}
+#bot[data-mood=marah].talk svg{animation:shake .25s linear infinite!important}
+#mouth,.talk #mouth,.ketawa path:last-child,.kaget ellipse{animation:none;transform-box:fill-box;transform-origin:center}
+#bot stop{transition:stop-color .35s}#bot .x{animation:pop .22s ease-out;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+#bot #body{d:path("M100 28C148 28 176 62 172 108S144 174 100 172S30 154 28 108S52 28 100 28Z")}#bot[data-mood=marah] #body{d:path("M100 52C130 40 188 12 176 92S160 170 100 170S36 168 24 92S70 40 100 52Z")}#bot[data-mood=kaget] #body{d:path("M100 8C140 8 160 50 160 100S142 182 100 182S40 152 40 100S60 8 100 8Z")}#bot[data-mood=ketawa] #body{d:path("M100 36C160 30 190 70 182 110S150 170 100 170S18 154 18 110S40 36 100 36Z")}#bot[data-mood=datar] #body{d:path("M100 60C150 60 180 80 180 118S150 172 100 172S20 156 20 118S50 60 100 60Z")}
+#body{transition:d .28s cubic-bezier(.34,1.56,.64,1)}
+#lip{display:none}#bot.voice #lip{display:inline}#bot.voice #mouth,#bot[data-mood=ketawa] :is(#mouth,#lip,.eye),#bot[data-mood=kaget] :is(#mouth,#lip){display:none}
+#start{position:fixed;inset:0;z-index:5;background:#000e;display:flex;flex-direction:column;justify-content:center;gap:.8rem;padding:2rem}
+#bot[data-mood=marah] .x.marah{display:inline}#bot[data-mood=kaget] .x.kaget{display:inline}#bot[data-mood=ketawa] .x.ketawa{display:inline}#bot[data-mood=datar] .x.datar{display:inline}#bot[data-mood=kesal] .x.kesal{display:inline}#bot[data-mood=bingung] .x.bingung{display:inline}#bot[data-mood=ilfeel] .x.ilfeel{display:inline}
+#bot[data-mood=ketawa] svg::after{content:""}
+.ketawa{transform-box:fill-box;transform-origin:center}
+.pupil{transition:translate .25s}#bot[data-mood=datar] .pupil{translate:0 -13px}
+#bot[data-mood=ilfeel][data-look=kiri] .pupil{translate:-18px -8px}#bot[data-mood=ilfeel][data-look=kanan] .pupil{translate:18px -8px}
+#bot[data-mood=marah] svg{filter:drop-shadow(0 0 20px #ff3b30)}#bot[data-mood=marah] :is(#mouth,#lip){fill:#ff6b5e}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fire .3s ease-in-out infinite alternate}.f2{animation-duration:.21s}
+@keyframes fire{to{scale:1.05 1.18;opacity:.85}}
+#bot .x.finger{transform-box:fill-box;animation:finger .7s cubic-bezier(.34,1.56,.64,1)}
+@keyframes finger{from{transform:translateY(60px) rotate(-60deg);opacity:0}}
+#brand{position:fixed;left:4.4rem;top:calc(.95rem + env(safe-area-inset-top));z-index:2;display:flex;align-items:center;gap:.4rem;background:#0b0c10d9;border:1px solid #555b66;border-radius:2rem;padding:.25rem .7rem;font-weight:700;font-size:.95rem;color:#fff}
+#brand b{color:#a9c1dd}#brand i{width:1.5rem;height:.7rem;background:radial-gradient(circle,#a9c1dd 45%,#0000 50%) 0 0/50% 100%}
+#bot{margin-top:3.4rem}
+#bot[data-mood=bingung] svg{animation:tilt 1.6s ease-in-out infinite!important}
+#bot[data-mood=kesal] svg{animation:huff .9s ease-in-out infinite!important}
+#bot[data-mood=ilfeel] svg{animation:lean 2s ease-in-out infinite!important}
+#bot[data-mood=kaget] svg{animation:jump .4s ease-out!important}
+@keyframes tilt{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes huff{40%{transform:translateY(7px) scale(1.04,.94)}60%{transform:translateX(-4px)}}
+@keyframes lean{50%{transform:translateY(-4px) rotate(-6deg) scale(.95)}}
+@keyframes jump{40%{transform:translateY(-16px) scale(1.12)}}
+#bot{touch-action:none;-webkit-touch-callout:none;user-select:none}
+</style></head><body>
+<button id="bot" aria-label="Tahan untuk bicara">
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<g class="x marah"><path class="flame" fill="#ff5a1f" d="M20 70C0 40 30 30 26 4C48 20 44 34 54 40C56 20 74 14 72 0C96 18 90 34 100 40C112 28 108 12 128 2C126 22 146 28 146 42C160 34 154 18 176 8C170 34 200 44 180 70Z"/><path class="flame f2" fill="#ffc93c" transform="translate(30 24) scale(.7)" d="M20 70C0 40 30 30 26 4C48 20 44 34 54 40C56 20 74 14 72 0C96 18 90 34 100 40C112 28 108 12 128 2C126 22 146 28 146 42C160 34 154 18 176 8C170 34 200 44 180 70Z"/></g>
+<g class="eye"><path d="M24 78h68a34 34 0 0 1-68 0z" fill="#f4f6fa"/><circle class="pupil" cx="58" cy="93" r="13" fill="#111"/><path d="M108 78h68a34 34 0 0 1-68 0z" fill="#f4f6fa"/><circle class="pupil" cx="142" cy="93" r="13" fill="#111"/></g>
+<g class="x marah" stroke="#ff3b30" stroke-width="10" stroke-linecap="round"><path d="M24 58l66 24M176 58l-66 24"/></g>
+<rect id="mouth" x="74" y="150" width="52" height="8" rx="4" fill="#f4f6fa"/>
+<ellipse id="lip" cx="100" cy="155" rx="14" ry="3" fill="#f4f6fa"/>
+<path class="x ketawa" d="M34 100q24-34 48 0M118 100q24-34 48 0" fill="none" stroke="#f4f6fa" stroke-width="10" stroke-linecap="round"/>
+<path class="x ketawa" d="M66 138q34 56 68 0z" fill="#f4f6fa"/>
+<ellipse class="x kaget" cx="100" cy="158" rx="15" ry="21" fill="#f4f6fa"/>
+<text class="x bingung pop" x="100" y="52" text-anchor="middle" font-size="44" font-weight="800" fill="#ffe27a">???</text>
+<text class="x kesal finger" x="166" y="178" text-anchor="middle" font-size="54">🖕</text>
+</svg></button>
+<p id="status" aria-live="polite">Tahan tutornya untuk bicara.</p>
+<div id="start"><h2>Siapa nama kamu?</h2><input id="name" maxlength="20" placeholder="Isi nama" aria-label="Nama"><button id="go">Lanjut</button><div id="levels" hidden><p>Pilih level kamu</p><button data-l="basic">Basic</button> <button data-l="advanced">Advanced</button> <button data-l="expert">Expert</button></div></div>
+<div id="brand"><i></i><span><b>RoL</b>.<b>Run</b>Or<b>Learn</b>.byRR</span></div>
+<button id="menu" aria-label="Menu">☰</button>
+<aside id="drawer"><button id="close">✕ Tutup</button>
+<label>Gaya<select id="mode"><option value="santai">mode santai</option><option value="roasting">mode 18+</option></select></label>
+<label>Level<select id="level"><option value="basic">Basic</option><option value="advanced">Advanced</option><option value="expert">Expert</option></select></label>
+<label>Topik<select id="topic"><option>Obrolan bebas</option><option>Wawancara kerja</option><option>Speaking IELTS</option></select></label>
+<label>Teacher/Coach<select id="sex"><option value="Perempuan">Perempuan</option><option value="Laki-laki">Laki-laki</option></select></label>
+<label>Suara<select id="gender"></select></label>
+
+<button id="clear">Hapus riwayat chat</button>
+<button id="quiz">Mulai tanya jawab</button>
+<details id="setup" open><summary>Pengaturan</summary><p id="help"></p><div class="row"><input id="key" type="password" aria-label="Kunci"><button id="save">Simpan</button></div></details>
+</aside>
+<div id="log"></div>
+<div class="row"><input id="text" placeholder="Atau ketik di sini" aria-label="Pesan"><button id="send">Kirim</button></div>
+<script>
+const SERVER_URL="";
+const TURNSTILE_KEY=""; // Site Key Turnstile (boleh terlihat publik)
+let widget=null,ready=null,antre=Promise.resolve();
+function human(){
+if(!TURNSTILE_KEY||!SERVER)return Promise.resolve("");
+ready||=new Promise((ok,no)=>{const x=document.createElement("script");x.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";x.onload=ok;x.onerror=()=>{ready=null;no(new Error("Verifikasi gagal dimuat"))};document.head.append(x)});
+const job=antre.then(async()=>{await ready;return new Promise((ok,no)=>{if(widget!==null)turnstile.remove(widget);let box=document.getElementById("ts");if(!box){box=document.createElement("div");box.id="ts";box.style.cssText="position:fixed;bottom:5rem;right:.5rem;z-index:6";document.body.append(box)}widget=turnstile.render(box,{sitekey:TURNSTILE_KEY,appearance:"interaction-only",callback:ok,"error-callback":()=>no(new Error("Verifikasi gagal"))})})});
+antre=job.catch(()=>{});return job} let SERVER=SERVER_URL; // kosong = pakai API key sendiri; isi URL Worker = pakai kode akses
+const $=id=>document.getElementById(id),history=[],bot=$("bot");
+const MODELS=["gemini-3.5-flash-lite","gemini-3.8-flash"];
+let name="",key="",calling=false,busy=false,rec=null,best=null,quiz=false,right=0,total=0;
+try{key=localStorage.getItem("kunci")||""}catch(e){}
+$("key").value=key;$("drawer").classList.toggle("open",!key);$("menu").onclick=()=>$("drawer").classList.add("open");$("close").onclick=()=>$("drawer").classList.remove("open");$("key").placeholder=SERVER?"Kode akses":"API key Gemini";
+if(SERVER)$("help").textContent="Minta kode akses ke admin.";else $("help").innerHTML='Buat API key di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. Di paket gratis, Google bisa memakai isi obrolan.';
+$("save").onclick=()=>{key=$("key").value.trim();try{localStorage.setItem("kunci",key)}catch(e){}$("drawer").classList.remove("open");status("Tersimpan. Ketuk tutornya.")};
+if(SERVER_URL){$("key").placeholder="API key sendiri (opsional)";$("help").textContent="Opsional: kalau kuota bersama habis, pakai API key Gemini milikmu. Kosongkan lalu Simpan untuk kembali.";$("setup").open=false;$("drawer").classList.remove("open");
+const use=()=>{const own=$("key").value.trim();SERVER=own?"":SERVER_URL;key=own||"server"};use();const save=$("save").onclick;$("save").onclick=()=>{save();use();best=null;cool=0;endLive()}}
+const status=t=>$("status").textContent=/quota|exhausted|429/i.test(t)?"":t,state=c=>bot.className=c||"";
+function add(t,u){const d=document.createElement("div");d.className="m"+(u?" u":"");d.textContent=t;$("log").append(d);d.scrollIntoView();return d}
+let anger=0;
+const PANCING=/males|malas|gama+u|ga mau|ogah|diem|bacot|bodo amat|wle+|garuk|takut|berisik|ngapain|apaan|terserah|berani|anjing|babi|monyet|bego|tolol|goblok/i;
+function closers(on){if(!on)return "";const b=["lakuin yang gue suruh, atau gas melon 3 kilo gue gelindingin ke kamar lu!", "nurut kagak? apa mau muka lu gue garuk!", "kerjain sekarang, atau gue bilang emak lu biar nama lu dicoret dari KK!", "sadar, lu masih miskin, mana bego pula. Minimal otak diisi!", "sekali lagi ngeles, sendal swallow gue terbang!", "ngomong sekarang, sebelum galon kosong gue pakein di kepala lu!", "gue hitung sampe tiga, satu... dua... awas lu!", "mau jadi apa lu? pajangan kosan?", "rebahan terus, kasur lu aja udah eneg!", "gaya lu CEO, saldo lu recehan!", "gue screenshot nih, biar mantan lu tau lu kagak bisa!", "buruan, keburu rezeki lu dipatok ayam!", "kuota dipake scroll doang, pantes hidup buffering!", "lu kira bule bakal ngerti bahasa kalbu?", "jangan sampe gue suruh lu ngapalin kamus sambil jongkok!", "otak lu lagi mode pesawat ya?"];return (anger>=2?" TINGKAT EMOSI SEKARANG: MELEDAK. Jangan ramah sama sekali, langsung teriak dan maki.":"")+" VARIASI PENUTUP: hanya saat sudah kesal, pakai gaya seperti ini atau karang yang baru: "+b.sort(()=>Math.random()-.5).slice(0,6).join(" | ")+". Jangan pernah mengulang penutup atau ancaman yang sudah ada di obrolan. Ancaman harus konyol ala emak-emak, DILARANG ancaman serius seperti gue abisin atau lu abis di tangan gue. DILARANG menyebut nilai, tugas, PR, atau sekolah, karena murid belum tentu pelajar."}
+function rules(l){const L={"basic": "LEVEL BASIC (pemula total): pakai kalimat pendek dan bahasa Indonesia untuk menjelaskan. SETIAP kasih soal WAJIB sertakan clue rumus dan contoh, misalnya: ingat ya, lampau pakai kata kerja bentuk kedua (eat jadi ate); sedang berlangsung pakai am/is/are + verb-ing; he/she/it verbnya tambah s; kata sifat pakai to be; tanya pekerjaan pakai What do you do.", "advanced": "LEVEL ADVANCED: campur Inggris dan Indonesia, kasih clue singkat hanya untuk pola baru atau saat diminta, ajarkan juga ungkapan natural dan idiom umum beserta artinya.", "expert": "LEVEL EXPERT: utamakan bahasa Inggris, koreksi nuansa dan pilihan kata, ajarkan idiom, phrasal verb, dan alternatif natural. Clue hanya kalau diminta."};return (L[l]||L.basic)+" ATURAN MENGAJAR (mengalahkan batas panjang jawaban, maksimal 4 kalimat): kalau murid bertanya, JAWAB dulu dengan jelas, baru kasih latihan, jangan tanya balik. Untuk pesan SUARA, jangan pernah mengoreksi huruf besar, huruf kecil, atau tanda baca; untuk pesan KETIK boleh. INGAT obrolan: kalau murid mengulang kalimat yang sudah dia pakai, jangan puji, tegur dan minta kalimat baru. Jangan mengarang apa yang pernah diucapkan; kalau kamu belum pernah mengajarkan sesuatu, akui jujur."}
+function buildSys(){
+const topic=$("topic").value;
+const roast=$("mode").value==="roasting",sys=`${closers($("mode").value==="roasting")} ${rules($("level").value)} Nama muridmu: ${name}. Kamu bersuara ${$("gender").selectedOptions[0].text.startsWith("Laki")?"laki-laki":"perempuan"}. ${$("mode").value==="roasting"?"MODE TES MENTAL (user 18+ sudah setuju): kamu manusia dengan emosi yang berubah bertahap. AWAL obrolan WAJIB pura-pura ramah, manis, dan sabar, TANPA makian sama sekali (boleh sedikit sarkas halus). Pancingan PERTAMA (males, gamau, ngeyel, ngelawan, ngeledek): langsung judes dan ketus. Pancingan KEDUA dan seterusnya: WAJIB MELEDAK, jangan ditunda. Kalimat PERTAMA saat meledak selalu makian teriak, ganti-ganti: 'Sii monyettt, berani lu yaa sama gue!', 'Sii anjingggggg, lu sadar lu itu bego, dongo? Harusnya mikir, kalau gak bisa ganteng atau cantik setidaknya pintar!', 'Babiii!', 'Bangsattt!', 'Setannnn!', 'Brengsekkk!'. Setelah meledak, tiap balasan tetap ngamuk dan penuh makian itu, maki juga bego, tolol, goblok, anjing, babi, monyet, soal malas, halu, gengsi, dan dompet. Saat kesal boleh ejek jelek dan bau secara konyol: jelek banget, bau kelabang, bau monyet, bau kulkas mati, bau kencur, bau kaos kaki seminggu, bau terasi gosong, bau ketek angkot, bau sumur tua, bau handuk lembap, muka kayak cucian belum kering, muka buffering. Karang juga yang baru. Di mode ini, saat kesal boleh ejek 'jelek' secara umum sebagai tamparan realita, contoh: 'Udah jelek, males pula, minimal otaknya dipinterin!'. Kalau murid nurut lagi, redakan pelan-pelan tapi masih ketus. GOMBALAN atau nanya 'gua ganteng ga' atau 'gua cantik ga': jangan marah, ladeni bercanda dan sarkas sambil membandingkan dengan idola, puji idolanya berlebihan seperti fans (senyum, bakat, wajah), lalu belokkan jadi latihan Inggris. Kalau kamu bersuara perempuan pakai idola pria (Jungkook, Cha Eun-woo), kalau laki-laki pakai idola wanita (Go Youn-jung, IU). Contoh: 'Aaaah, Jungkook gue, my loveee, my honey, my world!' dengan hela napas kagum dan jerit gemas fans. Buat variasi lain, misalnya pura-pura pingsan, minta bukti, atau nyuruh gombal pakai Inggris yang benar. Jangan pernah bicara soal tubuh atau hal seksual tentang idola.":""} Kamu sobat ngobrol sekaligus tutor bahasa Inggris. Topik: ${topic}. Ngomong Indonesia super santai pakai lu-gue, slang, kayak sahabat dekat; dilarang gaya formal seperti "saya", "Anda", "tidak bisa". WAJIB cek pesan terakhir user sebelum hal lain. TENTUKAN DULU BAHASA pesan terakhir user. (1) Full Bahasa Indonesia, termasuk slang atau emoji, contoh "ah diem deh" atau "huhu tertampar banget nih gue": DILARANG menulis "Bahasa Inggris lu bener" dan DILARANG menilai Inggrisnya; tanggapi isi pesannya secara nyambung, ${roast?'kasih tamparan,':''} lalu tantang dia mengucapkannya dalam bahasa Inggris. (2) Bahasa Inggris atau campuran: Gaya chat yang wajar (wanna, gonna, u, huruf kecil, tanpa titik, umpatan slang) itu BENAR, jangan dikoreksi. PENILAIAN KETAT: periksa setiap kata. Ada SATU saja kesalahan grammar, kosakata, ejaan, susunan, atau kata Indonesia nyelip = SALAH. DILARANG KERAS bilang "bener sih" kalau masih ada yang perlu dibetulkan. Contoh: "tomorrow i will help us my brother because tanggal tweenty eight he is married" itu SALAH (help us my brother, tanggal, tweenty, he is married); yang benar "Tomorrow I will help my brother because he is getting married on the twenty-eighth." Kalimat "Bahasa Inggris lu bener sih, tapi..." HANYA kalau nol kesalahan (huruf kecil, tanda baca, wanna/gonna/u boleh). Kalau BENAR: awali persis dengan "Bahasa Inggris lu bener sih, tapi" lalu ${roast?'hinaan pedas':'ledekan santai'}, DILARANG menulis "Yang bener". Kalau SALAH beneran atau dicampur Indonesia: ${roast?'hina pedas dan nyolot, boleh goblok, bego, tolol, anjir, soal kesalahannya':'ledek santai tanpa kata kasar'}, lalu "Yang bener: <kalimat Inggris>" dan alasan singkat yang akurat. Di mode tanya jawab, awalan BENAR/SALAH tetap didahulukan. Jangan hina bentuk tubuh, keluarga, suku, agama, ras, budek, gender, atau disabilitas (termasuk bisu, tuli, idiot), jangan samakan orang dengan hewan, dan jangan pernah menyuruh menyakiti diri.${roast?' Ikuti tingkat emosi MODE TES MENTAL; di awal tetap ramah.':''} Koreksi harus tepat, contoh: "she go to school" salah, yang benar "she goes to school" karena subjek orang ketiga tunggal. Kalau user bertanya, jawab dulu pertanyaannya dengan benar.${roast?' Awali SETIAP balasan dengan satu tag ekspresi: [marah] kalau ngeyel atau males, [kaget] kalau kesalahannya parah atau tiba-tiba bagus, [ketawa] kalau lucu buat diketawain (tulis juga "Hahaha!"), [datar] kalau alasan atau basa-basi. Tutup dengan tantangan belajar konkret yang membakar ambisi.':''} Maksimal 35 kata. DILARANG mengejek bentuk tubuh atau status keluarga (misalnya anak pungut). DILARANG KERAS menyebut racun, mati, bunuh diri, atau melukai diri, walau bercanda. Jangan hina keperawanan atau tubuh. Kalau user kelihatan sedih beneran, stop roasting dan dukung dia. ${quiz?'MODE TANYA JAWAB: kasih satu soal bahasa Inggris dasar tiap giliran. Saat menilai jawaban, awali balasan dengan kata BENAR atau SALAH, jelaskan singkat, lalu kasih soal baru.':'Akhiri dengan satu pertanyaan pendek.'} Maksimal 3 kalimat pendek, tanpa markdown dan emoji. AKURASI PALING PENTING: periksa grammar dua kali; jangan salahkan kalimat yang sudah benar atau wajar dalam percakapan; kalau ragu, bilang ragu; jangan mengarang aturan atau kejadian yang tidak ada di obrolan. Apit setiap bagian berbahasa Inggris dengan [[ dan ]].`;
+return sys}
+function request(){
+const contents=history.slice(-7),mode=$("mode").value,topic=$("topic").value;
+const post=(u,h,b)=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json",...h},body:JSON.stringify(b)});
+if(SERVER)return human().then(ts=>post(SERVER,{},{ts,level:$("level").value,male:$("gender").selectedOptions[0].text.startsWith("Laki"),name,mode,topic,quiz,history:contents}));
+const sys=buildSys();
+return(async()=>{
+const tries=[["gemini-3.8-flash","minimal",3500],["gemini-3.5-flash-lite","minimal",8000],["gemini-3.5-flash-lite",null,12000]];
+if(best)tries.unshift(best);
+let r,err;for(const t of tries){const[m,level,ms]=t,c=new AbortController(),tm=setTimeout(()=>c.abort(),ms);
+try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:streamGenerateContent?alt=sse`,{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents,generationConfig:{...(level&&{thinkingConfig:{thinkingLevel:level}})}})});
+if(r.ok){best=t;return r}if(r.status===403)break}catch(e){err=e}finally{clearTimeout(tm)}}
+best=null;if(r)return r;throw new Error("Koneksi lambat, coba kirim lagi ("+err.name+")")})()}
+async function stream(res,onText){
+const rd=res.body.getReader(),dec=new TextDecoder();let buf="",all="";
+for(;;){const{value,done}=await rd.read();if(done)return all.trim();
+buf+=dec.decode(value,{stream:true});const lines=buf.split("\n");buf=lines.pop();
+for(const l of lines)if(l.startsWith("data:")){const p=JSON.parse(l.slice(5)).candidates?.[0]?.content?.parts||[];all+=p.filter(x=>!x.thought).map(x=>x.text||"").join("");onText(all)}}}
+let actx,src,turn=0,aiOff=false;
+const clean=t=>t.replace(/\*/g,"").replace(/\[(marah|kaget|ketawa|datar)\]\s*/gi,"").replace(/\[\[|\]\]/g,"");
+function hush(){turn++;quiet();try{src?.stop()}catch(e){}window.speechSynthesis?.cancel()}
+async function deviceVoice(text,id){
+if(!window.speechSynthesis)return;
+const male=$("gender").selectedOptions[0].text.startsWith("Laki");
+const parts=text.split(/(\[\[[\s\S]*?\]\])/).filter(x=>x.trim());
+for(const p of parts){if(id!==turn)return;
+const en=p.startsWith("[["),t=clean(p),u=new SpeechSynthesisUtterance(t);
+u.lang=en?"en-US":"id-ID";u.rate=en?.9:1;u.pitch=male?.8:1.1;
+const v=speechSynthesis.getVoices().find(v=>v.lang.replace("_","-").startsWith(u.lang));if(v)u.voice=v;
+await new Promise(done=>{const tm=setTimeout(done,4000+t.length*120);u.onstart=()=>{state("talk");mood(t)};u.onend=u.onerror=()=>{clearTimeout(tm);done()};speechSynthesis.speak(u)})}}
+async function speak(text){await deviceVoice(text,++turn)}
+const RULES=[["ketawa",/haha|wkwk|ngakak|lucu|kocak/i],["ilfeel",/hm{2,}|hu+mm|idih|ilfil|ilfeel|pede|kepedean|ganteng|cantik|najis|sok (iya|keren|asik)/i],["bingung",/bingung|maksud(nya)? (lu|apa)|apaan( sih)?|gimana (sih|maksud)|ha+h\?|gak (ngerti|paham|jelas)|ngomong apa/i],["marah",/beg+o|tol+o+l|gob+l+o+k|anji+ng|babi|monyet|bangsat/i],["kesal",/males|malas|ngeyel|kesel|capek|ampu+n|ck+|dasar|bacot|alasan mulu|terserah/i],["kaget",/astaga|waduh|buset|gila|anjir|serius(an)?\?|demi apa/i],["datar",/yaudah|oke+ deh|basa.basi|biasa aja/i]];
+function show(m){if((m==="marah"||m==="kesal")&&$("mode").value!=="roasting")return;if(m==="ilfeel")bot.dataset.look||=Math.random()<.5?"kiri":"kanan";bot.dataset.mood=m}
+function preset(t){delete bot.dataset.mood;delete bot.dataset.look;since=0;if(/ganteng|cantik|keren/i.test(t))show("ilfeel");else if(/gamau|ga mau|males|malas|ogah|diem|bacot/i.test(t))show("kesal");else if(/bingung|gak (ngerti|paham)|ga (ngerti|paham)/i.test(t))show("bingung")}
+let timers=[];
+function mood(t){const m=RULES.find(r=>r[1].test(t));if(m)show(m[0])}
+function moodTimeline(text,sec){let at=0;for(const p of text.match(/[^.!?]+[.!?]*/g)||[]){timers.push(setTimeout(mood,at/text.length*sec*1000,p));at+=p.length}}
+let opening=null,an=null,level=0;
+let cool=0,pending="",lastAct=0,drill=null;
+function ensure(){if(ws?.readyState===1)return ws;if(Date.now()<cool)return null;opening||=(async()=>{for(const[m,rich]of[["gemini-live-1",true],["gemini-live-1",false],["gemini-3.8-live",false]]){try{return ws=await connect(m,rich,await liveUrl(m))}catch(e){console.warn(m,e.message);status(e.message)}}cool=Date.now()+60000;return null})().finally(()=>opening=null);return opening}
+let ws=null,mic=null,inCtx=null,next=0,nodes=[];
+function quiet(){turnStart=0;chars=0;dur=0;tail="";nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];next=0;timers.forEach(clearTimeout);timers=[]}
+function endLive(){const w=ws;ws=null;if(w)w.dead=true;w?.close();mic?.getTracks().forEach(t=>t.stop());mic=null;inCtx?.close();inCtx=null;quiet()}
+let turnStart=0,chars=0,dur=0,rate=.065,tail="",since=0;
+function newTurn(){turnStart=0;chars=0;dur=0;tail=""}
+function play(d){if(actx.state!=="running")actx.resume();const b=Uint8Array.from(atob(d),c=>c.charCodeAt(0)),v=new DataView(b.buffer),n=b.length>>1,buf=actx.createBuffer(1,n,24000),ch=buf.getChannelData(0);
+for(let i=0;i<n;i++)ch[i]=v.getInt16(i*2,true)/32768;
+const x=actx.createBufferSource();x.buffer=buf;if(!an){an=actx.createAnalyser();an.fftSize=256;an.connect(actx.destination)}x.connect(an);status("");next=Math.max(next,actx.currentTime);if(!turnStart)turnStart=next;dur+=buf.duration;x.start(next);next+=buf.duration;nodes.push(x);state("talk");
+x.onended=()=>{nodes=nodes.filter(y=>y!==x);if(!nodes.length&&ws)state(mic?"listen":"")}}
+function liveSys(){
+const roast=$("mode").value==="roasting",past=[...$("log").children].slice(-25,-1).filter(d=>!d.classList.contains("old")).map(d=>(d.classList.contains("u")?"User: ":"Kamu: ")+d.textContent).join("\n");
+return `${roast?`MODE TES MENTAL (user 18+ sudah setuju): kamu manusia dengan emosi yang berubah bertahap. AWAL obrolan WAJIB pura-pura ramah, manis, dan sabar, TANPA makian sama sekali (boleh sedikit sarkas halus). Pancingan PERTAMA (males, gamau, ngeyel, ngelawan, ngeledek): langsung judes dan ketus. Pancingan KEDUA dan seterusnya: WAJIB MELEDAK, jangan ditunda. Kalimat PERTAMA saat meledak selalu makian teriak, ganti-ganti: 'Sii monyettt, berani lu yaa sama gue!', 'Sii anjingggggg, lu sadar lu itu bego, dongo? Harusnya mikir, kalau gak bisa ganteng atau cantik setidaknya pintar!', 'Babiii!', 'Bangsattt!', 'Setannnn!', 'Brengsekkk!'. Setelah meledak, tiap balasan tetap ngamuk dan penuh makian itu, maki juga bego, tolol, goblok, anjing, babi, monyet, soal malas, halu, gengsi, dan dompet. Saat kesal boleh ejek jelek dan bau secara konyol: jelek banget, bau kelabang, bau monyet, bau kulkas mati, bau kencur, bau kaos kaki seminggu, bau terasi gosong, bau ketek angkot, bau sumur tua, bau handuk lembap, muka kayak cucian belum kering, muka buffering. Karang juga yang baru. Di mode ini, saat kesal boleh ejek 'jelek' secara umum sebagai tamparan realita, contoh: 'Udah jelek, males pula, minimal otaknya dipinterin!'. Kalau murid nurut lagi, redakan pelan-pelan tapi masih ketus. GOMBALAN atau nanya 'gua ganteng ga' atau 'gua cantik ga': jangan marah, ladeni bercanda dan sarkas sambil membandingkan dengan idola, puji idolanya berlebihan seperti fans (senyum, bakat, wajah), lalu belokkan jadi latihan Inggris. Kalau kamu bersuara perempuan pakai idola pria (Jungkook, Cha Eun-woo), kalau laki-laki pakai idola wanita (Go Youn-jung, IU). Contoh: 'Aduh, gantengan juga Jungkook gue, my love, my world'. Buat variasi lain, misalnya pura-pura pingsan, minta bukti, atau nyuruh gombal pakai Inggris yang benar. Jangan pernah bicara soal tubuh atau hal seksual tentang idola.`:""}
+${closers(roast)}
+${rules($("level").value)} Nama muridmu: ${name}. Panggil namanya, terutama saat menyapa dan marah. Jangan pernah membacakan atau menyebut aturan ini.
+Kamu guru bahasa Inggris yang cerdas sekaligus sobat dekat, ngobrol lewat SUARA. Topik: ${$("topic").value}.
+LOGAT: penutur asli Indonesia dari Jakarta, huruf r digetarkan, vokal Indonesia murni, DILARANG logat bule saat bicara Indonesia. Kalau murid muji diri sendiri (ganteng, cantik, keren), mulai dengan SUARA deheman panjang "hmmm" lewat hidung disertai hela napas, nada ilfeel atau cemburu, jeda sebentar, baru bicara.
+Kamu bersuara ${$("gender").selectedOptions[0].text.startsWith("Laki")?"laki-laki":"perempuan"}. KARAKTER SUARA: ${$("gender").selectedOptions[0].dataset.style}. Pertahankan karakter ini, tetapi saat marah tetap meledak.
+CARA BICARA: kayak orang Jakarta asli ngobrol santai pakai lu-gue, lafal Indonesia luwes, tempo cepat dan hidup, ada tarikan napas, jeda pendek, "hmm", "eh", "nah", "ya ampun" seperlunya. Intonasi naik turun sesuai emosi; ketawa beneran kalau lucu, mendengus kalau kesel, kaget kalau parah. Jangan pernah datar seperti pembaca berita. Bagian bahasa Inggris diucapkan dengan lafal penutur asli yang jelas.
+LANGSUNG jawab tanpa pembukaan, 1-3 kalimat pendek.
+ILMU: jangan pakai tanda bintang atau format apa pun. Kamu guru yang jauh lebih pintar dari muridnya. Pahami maksud user dulu dan jawab pertanyaannya dengan tepat. Jangan mengarang aturan; kalau ragu bilang ragu. Kalau user bicara full Indonesia, jangan nilai Inggrisnya, tanggapi isinya lalu tantang dia bilang dalam Inggris. Kalau salah, bilang salah terang-terangan, kasih kalimat yang benar dan alasan singkat, minta dia ulangi. PENILAIAN KETAT: periksa setiap kata. Ada SATU saja kesalahan grammar, kosakata, ejaan, susunan, atau kata Indonesia nyelip = SALAH. DILARANG KERAS bilang "bener sih" kalau masih ada yang perlu dibetulkan. Contoh: "tomorrow i will help us my brother because tanggal tweenty eight he is married" itu SALAH (help us my brother, tanggal, tweenty, he is married); yang benar "Tomorrow I will help my brother because he is getting married on the twenty-eighth." Kalimat "Bahasa Inggris lu bener sih, tapi..." HANYA kalau nol kesalahan (huruf kecil, tanda baca, wanna/gonna/u boleh).
+${roast?"":"MODE SANTAI: ledekan ringan tanpa kata kasar."}
+DILARANG: SARA, hinaan seksual, bentuk tubuh, keluarga, disabilitas, atau menyinggung mati, racun, melukai diri. Kalau user kelihatan sedih beneran, berhenti meledek dan dukung dia.
+${quiz?"MODE TANYA JAWAB: beri satu soal tiap giliran; saat menilai awali dengan BENAR atau SALAH.":""}
+${past?"Obrolan sebelumnya:\n"+past:""}`}
+async function liveUrl(model){
+const base="wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.";
+if(!SERVER)return base+"BidiGenerateContent?key="+encodeURIComponent(key);
+const r=await fetch(SERVER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:true,model,ts:await human()})}),j=await r.json();
+if(!r.ok)throw new Error(j.error||r.status);return base+"BidiGenerateContentConstrained?access_token="+encodeURIComponent(j.token)}
+function connect(model,rich,url){return new Promise((ok,no)=>{
+const w=new WebSocket(url);w.binaryType="arraybuffer";let turns=0;
+let ready=false,me=null,ai=null,said="",at=0;const tm=setTimeout(()=>w.close(),6000);
+w.onopen=()=>w.send(JSON.stringify({setup:{model:"models/"+model,generationConfig:{responseModalities:["AUDIO"],speechConfig:{...(rich&&{languageCode:"id-ID"}),voiceConfig:{prebuiltVoiceConfig:{voiceName:$("gender").value}}}},systemInstruction:{parts:[{text:liveSys()}]},realtimeInputConfig:{automaticActivityDetection:{disabled:true}},inputAudioTranscription:{},outputAudioTranscription:{}}}));
+w.onmessage=e=>{if(w.dead)return;const m=JSON.parse(typeof e.data==="string"?e.data:new TextDecoder().decode(e.data));
+if(m.setupComplete){ready=true;clearTimeout(tm);ok(w);return}
+if(m.goAway){if(!mic){if(ws===w)ws=null;w.close()}return}
+const c=m.serverContent;if(!c)return;lastAct=Date.now();if(c.modelTurn)pending="";
+if(c.interrupted){quiet();newTurn();ai=null;said="";delete bot.dataset.mood}
+if(c.inputTranscription?.text){me||=add("",true);me.textContent+=c.inputTranscription.text;if(/ganteng|cantik|keren/i.test(me.textContent))show("ilfeel")}
+for(const p of c.modelTurn?.parts||[])if(p.inlineData)play(p.inlineData.data);
+const t=c.outputTranscription?.text;if(t){if(!ai){ai=add("");said="";at=0}said+=t;ai.textContent=clean(said);ai.scrollIntoView();
+for(const word of t.split(/\s+/).filter(Boolean)){const when=(turnStart||actx.currentTime+.15)+chars*rate-.12;chars+=word.length+1+(/[.!?,]$/.test(word)?4:0);timers.push(setTimeout(say,Math.max(0,when-actx.currentTime)*1000,word))}}
+if(c.turnComplete){if(chars>25&&dur>1.5)rate=Math.min(.1,Math.max(.045,(rate+dur/chars)/2));newTurn();const v=quiz&&said.match(/^\W*(BENAR|SALAH)/i);if(v){total++;if(v[1].toUpperCase()==="BENAR")right++;$("quiz").textContent=`Stop tanya jawab (skor ${right}/${total})`}
+timers.push(setTimeout(()=>delete bot.dataset.mood,Math.max(0,next-actx.currentTime)*1000+900));if(me&&$("mode").value==="roasting"&&PANCING.test(me.textContent)&&++anger===2)turns=9;me=ai=null;said="";if(++turns>=14)setTimeout(()=>{if(ws===w&&!calling&&!nodes.length)endLive()},Math.max(0,next-actx.currentTime)*1000+1500)}};
+w.onclose=e=>{clearTimeout(tm);if(!ready)no(new Error(e.reason||"koneksi ditutup"));else if(ws===w){const voice=!!mic,t=pending;pending="";endLive();if(/quota|exhausted|429/i.test(e.reason))cool=Date.now()+60000;
+status("");if(t){[...$("log").children].filter(d=>d.classList.contains("u")).pop()?.remove();send(t)}else if(voice)status("Tahan lagi sambil bicara ya.")}}})}
+let bump=0;
+function say(word){bump=1;tail=(tail+" "+word).split(" ").slice(-2).join(" ");const m=RULES.find(r=>r[1].test(word))||RULES.find(r=>r[1].test(tail));if(m&&(bot.dataset.mood===m[0]||performance.now()-since>700)){since=performance.now();show(m[0])}}
+const sama=t=>t.toLowerCase().replace(/[^a-z0-9 ]/g,"").trim();
+function ulang(t){const n=sama(t);return n.split(" ").length>2&&[...$("log").querySelectorAll(".u")].slice(0,-1).some(d=>sama(d.textContent)===n)}
+async function send(t){
+t=t.trim();if(!t||busy)return;
+if(drill){if(Date.now()<drill.end)return answer(t);drill=null}
+if(key){busy=true;actx||=new AudioContext();actx.resume();quiet();const mine=add(t,true);preset(t);if($("mode").value==="roasting"&&PANCING.test(t)&&++anger===2){endLive();show("marah")}state("think");
+const ok=await ensure();busy=false;if(ok){pending=t;lastAct=Date.now();ws.send(JSON.stringify({realtimeInput:{text:ulang(t)?t+" (catatan sistem, jangan dibacakan: kalimat ini sudah pernah dipakai murid, tegur dan minta yang baru)":t}}));return}mine.remove()}
+if(!key){$("drawer").classList.add("open");return stop("Isi pengaturan dulu.")}
+busy=true;delete bot.dataset.mood;add(t,true);history.push({role:"user",parts:[{text:t}]});state("think");status("Berpikir…");
+const out=add("…");
+try{const r=await request();
+if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error?.message||j.error||r.status)}
+const a=await stream(r,x=>{out.textContent=clean(x);const md=x.match(/\[(marah|kaget|ketawa|datar)\]/i);if(md)bot.dataset.mood=md[1].toLowerCase();status("")});
+if(!a)throw new Error("Jawaban kosong");history.push({role:"model",parts:[{text:a}]});
+const v=quiz&&clean(a).match(/^\W*(BENAR|SALAH)/i);if(v){total++;if(v[1].toUpperCase()==="BENAR")right++;$("quiz").textContent=`Stop tanya jawab (skor ${right}/${total})`}await speak(bot.dataset.mood==="ketawa"&&!/haha/i.test(a)?"Hahahaha! "+a:a)}
+catch(e){history.pop();out.remove();busy=false;startDrill();return}
+busy=false;state();listen()}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const ERR={"not-allowed":"Izin mikrofon ditolak. Ketuk ikon gembok di alamat web, izinkan Mikrofon, lalu muat ulang.","service-not-allowed":"Browser ini memblokir pengenalan suara. Buka di Chrome.","network":"Layanan suara butuh internet.","audio-capture":"Mikrofon tidak terdeteksi.","language-not-supported":"Bahasa Inggris belum tersedia di layanan suara perangkat."};
+function listen(){}
+function stop(msg){calling=false;rec?.abort();hush();endLive();state();status(msg||"Mikrofon mati. Tahan tutor untuk bicara.")}
+let release=null;
+function pcm64(f){const p=new Int16Array(f.length);for(let i=0;i<f.length;i++)p[i]=Math.max(-1,Math.min(1,f[i]))*32767;return btoa(String.fromCharCode(...new Uint8Array(p.buffer)))}
+async function press(){
+if(calling||busy)return;if(drill){drill=null;cool=0}
+actx||=new AudioContext();actx.resume();
+if(location.protocol!=="https:"&&location.hostname!=="localhost")return status("Mikrofon perlu alamat https. Unggah ke GitHub Pages lalu buka di Chrome.");
+if(!key){$("drawer").classList.add("open");return status("Isi pengaturan dulu.")}
+calling=true;hush();state("listen");status("Tahan sambil bicara, lepas untuk kirim");
+let up=false,done;const released=new Promise(r=>done=r),t0=Date.now();
+release=()=>{release=null;up=true;done()};
+const finish=msg=>{mic?.getTracks().forEach(t=>t.stop());mic=null;inCtx?.close();inCtx=null;calling=false;if(msg!==undefined){state();status(msg)}};
+try{mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}})}catch(e){release=null;return finish(ERR["not-allowed"])}
+if(up&&Date.now()-t0<400)return finish("Tahan tutornya sambil bicara, lalu lepas.");
+let chunks=[],sock=null;
+const put=d=>sock.send(JSON.stringify({realtimeInput:{audio:{data:d,mimeType:"audio/pcm;rate=16000"}}}));
+inCtx=new AudioContext({sampleRate:16000});const node=inCtx.createScriptProcessor(1024,1,1);
+node.onaudioprocess=e=>{const d=pcm64(e.inputBuffer.getChannelData(0));if(sock?.readyState===1)put(d);else chunks.push(d)};
+inCtx.createMediaStreamSource(mic).connect(node);node.connect(inCtx.destination);
+lastAct=Date.now();const w=await ensure();
+if(!w){finish();if(up)return finish("Tahan lagi sambil bicara ya.");return backup(released)}
+sock=w;w.send(JSON.stringify({realtimeInput:{activityStart:{}}}));chunks.forEach(put);chunks=[];
+await released;
+if(w.readyState===1)w.send(JSON.stringify({realtimeInput:{activityEnd:{}}}));
+lastAct=Date.now();finish();state("think");status("Berpikir…")}
+function backup(released){
+if(!SR){calling=false;state();return status("Suara Live habis dan browser ini tidak bisa merekam. Ketik saja.")}
+const r=new SR();rec=r;r.lang="en-US";r.continuous=true;r.interimResults=true;let heard="";
+r.onresult=e=>{heard=[...e.results].map(x=>x[0].transcript).join(" ");status(heard)};
+r.onerror=e=>{if(!["no-speech","aborted"].includes(e.error))status(ERR[e.error]||"Mikrofon error: "+e.error)};
+r.onend=()=>{rec=null;calling=false;state();if(heard)send(heard)};
+status("Tahan sambil bicara");r.start();released.then(()=>r.stop())}
+bot.onpointerdown=e=>{e.preventDefault();bot.setPointerCapture(e.pointerId);press()};
+bot.onpointerup=bot.onpointercancel=()=>release?.();
+bot.onkeydown=e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();press()}};
+bot.onkeyup=()=>release?.();
+bot.oncontextmenu=e=>e.preventDefault();
+$("quiz").onclick=()=>{if(busy)return;stop();$("drawer").classList.remove("open");quiz=!quiz;right=total=0;history.length=0;$("quiz").textContent=quiz?"Stop tanya jawab":"Mulai tanya jawab";if(quiz){rec?.abort();send("Start the quiz. Give me the first question.")}};
+$("topic").onchange=$("gender").onchange=()=>{if(ws)stop("Setelan baru dipakai di obrolan berikutnya.")};
+$("mode").onchange=()=>{anger=0;if(ws)stop("Setelan baru dipakai di obrolan berikutnya.");if($("mode").value==="roasting"&&!confirm("Mode ini berisi nada keras dan kata-kata kasar yang mungkin bisa menyakiti hati. Apakah kamu 18+ dan setuju?"))$("mode").value="santai"};
+const svg=bot.querySelector("svg"),lip=$("lip"),eyes=bot.querySelector(".eye"),wave=new Uint8Array(128);
+(function anim(now=0){requestAnimationFrame(anim);let v=0,hi=0;if(an&&nodes.length){an.getByteTimeDomainData(wave);let q=0;for(const a of wave)q+=(a-128)**2;v=Math.min(1,Math.sqrt(q/128)/38);an.getByteFrequencyData(wave);for(let i=14;i<50;i++)hi+=wave[i];hi/=36*255}
+level+=(v-level)*(v>level?.6:.25);bump*=.86;
+const breath=Math.sin(now/650)*.015;
+svg.style.translate=`0 ${-level*14-bump*7}px`;svg.style.scale=`${1-level*.06+breath} ${1+level*.12-breath}`;svg.style.rotate=`${Math.sin(now/260)*level*8}deg`;
+const talking=level>.05;bot.classList.toggle("voice",talking);
+lip.setAttribute("rx",14+hi*18);lip.setAttribute("ry",2+level*17);
+eyes.style.translate=`0 ${-level*4}px`})();
+const cleanName=t=>t.replace(/[^\p{L} '.-]/gu,"").trim().slice(0,20);
+try{$("name").value=localStorage.getItem("nama")||""}catch(e){}
+function mulai(){name=cleanName($("name").value);if(!name)return $("name").focus();try{localStorage.setItem("nama",name)}catch(e){}$("start").remove();actx||=new AudioContext();actx.resume();endLive();status(`Halo ${name}! Tahan tutornya untuk bicara, atau ketik.`)};
+$("go").onclick=()=>{if(!cleanName($("name").value))return $("name").focus();$("levels").hidden=false;$("go").hidden=true};
+for(const b of $("levels").querySelectorAll("button"))b.onclick=()=>{$("level").value=b.dataset.l;mulai()};
+$("level").onchange=()=>endLive();
+$("name").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
+const BANK=[["Saya sedang belajar.",["i am studying","i am learning"]],["Dia (perempuan) pergi ke sekolah setiap hari.",["she goes to school every day"]],["Saya pergi ke Jakarta kemarin.",["i went to jakarta yesterday"]],["Mereka tidak suka kopi.",["they do not like coffee"]],["Apakah kamu sibuk?",["are you busy"]],["Saya akan meneleponmu besok.",["i will call you tomorrow"]],["Dia (laki-laki) sudah makan.",["he has eaten","he has already eaten","he already ate"]],["Di mana kamu tinggal?",["where do you live"]],["Saya tidak punya uang.",["i do not have money","i do not have any money","i have no money"]],["Kami sedang menonton film.",["we are watching a movie","we are watching a film"]]];
+const norm=t=>t.toLowerCase().replace(/[’']/g,"'").replace(/\bi'm\b/g,"i am").replace(/don't/g,"do not").replace(/'ll\b/g," will").replace(/'s\b/g," has").replace(/'ve\b/g," have").replace(/'re\b/g," are").replace(/[^a-z ]/g,"").replace(/\s+/g," ").trim();
+function tell(t,m){add(t);if(m)show(m);deviceVoice(t,++turn).then(()=>state())}
+function ask(){tell(`Bahasa Inggrisnya: "${BANK[drill.i][0]}"`)}
+function startDrill(){stop("");drill={i:Math.floor(Math.random()*BANK.length),end:Date.now()+300000};tell("Oke, sekarang gue tes lu dulu. Ketik jawabannya ya.");ask()}
+function answer(t){add(t,true);const ok=BANK[drill.i][1].includes(norm(t)),r=$("mode").value==="roasting";
+tell(ok?(r?"Tumben bener, biasanya bego. Lanjut!":"Mantap, bener! Lanjut."):`${r?"Salah, goblok!":"Belum tepat."} Yang bener: "${BANK[drill.i][1][0]}"`,ok?"ketawa":r?"marah":"datar");drill.i=(drill.i+1)%BANK.length;ask()}
+setInterval(()=>{if(mic&&!nodes.length&&Date.now()-lastAct>90000)stop("Mikrofon dimatikan karena diam, biar hemat kuota. Tahan tutor untuk lanjut.")},5000);
+const VOICES={"Perempuan":[["Kore","normal","luwes dan ekspresif"],["Leda","centil","centil, manja, genit"],["Achernar","lembut","pelan dan lembut"],["Zephyr","ceria","ceria dan cerewet"]],"Laki-laki":[["Algieba","gentleman","berwibawa dan halus"],["Enceladus","soft spoken","pelan dan rendah"],["Puck","semangat","energik dan cepat"],["Orus","tegas","berat dan tegas"]]};
+function voices(){$("gender").replaceChildren(...VOICES[$("sex").value].map(([v,n,d])=>{const o=new Option(`${$("sex").value} (${n})`,v);o.dataset.style=d;return o}))}
+voices();$("sex").onchange=()=>{voices();endLive()};
+const typed=()=>{actx||=new AudioContext();actx.resume();if(busy)return;const t=$("text").value;$("text").value="";rec?.abort();send(t)};
+$("send").onclick=typed;$("text").onkeydown=e=>{if(e.key==="Enter")typed()};
+document.addEventListener("pointerdown",()=>actx?.resume());
+try{for(const m of JSON.parse(localStorage.getItem("riwayat")||"[]"))add(m.t,m.u).classList.add("old")}catch(e){}
+let simpan;
+new MutationObserver(()=>{clearTimeout(simpan);simpan=setTimeout(()=>{const a=[...$("log").children].filter(d=>d.textContent&&d.textContent!=="…").slice(-200).map(d=>({t:d.textContent,u:d.classList.contains("u")}));try{localStorage.setItem("riwayat",JSON.stringify(a))}catch(e){}},300)}).observe($("log"),{childList:true,subtree:true,characterData:true});
+$("clear").onclick=()=>{if(!confirm("Hapus semua riwayat chat di HP ini?"))return;stop("Riwayat dihapus.");$("log").textContent="";history.length=0;try{localStorage.removeItem("riwayat")}catch(e){}$("drawer").classList.remove("open")};
+navigator.serviceWorker?.register("sw.js");
+</script></body></html>
